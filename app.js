@@ -179,7 +179,7 @@ function initPose() {
   posePromise = (async () => {
     if (typeof Pose === 'undefined') throw new Error('mediapipe/pose.js жүктөлгөн жок. mediapipe папкасы сайтка жүктөлгөнүн текшериңиз.');
     loading('Дене аныктоочу модель жүктөлүүдө…');
-    pose = new Pose({ locateFile: f => 'mediapipe/' + f });
+    pose = new Pose({ locateFile: f => f });
     pose.setOptions({ modelComplexity: isMobile ? 0 : 1, smoothLandmarks: true, minDetectionConfidence: .5, minTrackingConfidence: .5 });
     pose.onResults(r => { lastRes = r; drawResults(r); });
     await pose.initialize();
